@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kabir Ahmad | Online Earning Community</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#000;
+color:#fff;
+overflow-x:hidden;
+}
+
+/* CYAN GLOW */
+
+body::before{
+content:'';
+position:fixed;
+width:450px;
+height:450px;
+background:#00d9ff;
+filter:blur(140px);
+opacity:.15;
+top:-120px;
+left:-120px;
+z-index:-1;
+animation:glow 6s infinite alternate;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:400px;
+height:400px;
+background:#00ffff;
+filter:blur(140px);
+opacity:.12;
+bottom:-100px;
+right:-100px;
+z-index:-1;
+animation:glow 7s infinite alternate;
+}
+
+@keyframes glow{
+from{
+transform:translateY(0px);
+}
+to{
+transform:translateY(30px);
+}
+}
+
+.container{
+width:92%;
+max-width:500px;
+margin:auto;
+padding:25px 0 50px;
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding-top:20px;
+animation:fadeUp 1s ease;
+}
+
+.tag{
+display:inline-block;
+padding:10px 18px;
+border-radius:40px;
+background:rgba(0,255,255,.08);
+border:1px solid rgba(0,255,255,.3);
+font-size:14px;
+font-weight:bold;
+margin-bottom:20px;
+backdrop-filter:blur(10px);
+}
+
+.hero h1{
+font-size:40px;
+line-height:1.2;
+font-weight:900;
+}
+
+.gradient{
+background:linear-gradient(90deg,#00d9ff,#00ffff,#ffffff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+margin-top:18px;
+font-size:18px;
+color:#ccc;
+line-height:1.5;
+font-weight:600;
+}
+
+.btn{
+display:inline-block;
+margin-top:28px;
+padding:17px 30px;
+border-radius:50px;
+background:linear-gradient(90deg,#00d9ff,#00ffff);
+color:#fff;
+font-weight:900;
+font-size:18px;
+text-decoration:none;
+box-shadow:0 0 30px rgba(0,255,255,.45);
+transition:.4s;
+animation:pulse 2s infinite;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+@keyframes pulse{
+0%{
+box-shadow:0 0 10px rgba(0,255,255,.3);
+}
+50%{
+box-shadow:0 0 35px rgba(0,255,255,.7);
+}
+100%{
+box-shadow:0 0 10px rgba(0,255,255,.3);
+}
+}
+
+.hero img{
+width:100%;
+margin-top:28px;
+border-radius:28px;
+border:2px solid rgba(0,255,255,.25);
+box-shadow:0 0 40px rgba(0,255,255,.25);
+}
+
+/* SECTION */
+
+.section{
+margin-top:60px;
+}
+
+.title{
+font-size:34px;
+font-weight:900;
+text-align:center;
+margin-bottom:25px;
+}
+
+.card{
+background:#111;
+padding:28px;
+border-radius:28px;
+border:1px solid rgba(0,255,255,.15);
+box-shadow:0 0 20px rgba(0,255,255,.08);
+}
+
+.tags{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin-top:20px;
+}
+
+.small-tag{
+padding:12px 18px;
+border-radius:50px;
+background:#1a1a1a;
+font-size:14px;
+font-weight:bold;
+border:1px solid rgba(255,255,255,.06);
+}
+
+.mission{
+margin-top:25px;
+padding:22px;
+border-radius:24px;
+background:rgba(0,255,255,.08);
+text-align:center;
+font-size:24px;
+font-weight:900;
+line-height:1.5;
+box-shadow:0 0 20px rgba(0,255,255,.15);
+}
+
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:12px;
+margin-top:25px;
+}
+
+.stat{
+background:#181818;
+padding:18px 10px;
+border-radius:20px;
+text-align:center;
+}
+
+.stat h2{
+color:#00ffff;
+font-size:28px;
+margin-bottom:6px;
+}
+
+.stat p{
+font-size:13px;
+color:#ccc;
+}
+
+/* TESTIMONIALS */
+
+.slider{
+display:flex;
+gap:15px;
+overflow-x:auto;
+scrollbar-width:none;
+}
+
+.slider::-webkit-scrollbar{
+display:none;
+}
+
+.slider img{
+width:220px;
+height:400px;
+object-fit:cover;
+border-radius:22px;
+flex-shrink:0;
+border:2px solid rgba(0,255,255,.2);
+box-shadow:0 0 20px rgba(0,255,255,.15);
+}
+
+/* FEATURES */
+
+.features{
+display:grid;
+gap:18px;
+}
+
+.feature{
+background:#111;
+padding:25px;
+border-radius:24px;
+border:1px solid rgba(0,255,255,.12);
+}
+
+.num{
+width:50px;
+height:50px;
+border-radius:50%;
+background:linear-gradient(90deg,#00d9ff,#00ffff);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+font-size:20px;
+margin-bottom:15px;
+}
+
+.feature h3{
+font-size:28px;
+margin-bottom:10px;
+}
+
+.feature p{
+color:#bbb;
+line-height:1.5;
+font-size:16px;
+}
+
+/* FAQ */
+
+.faq-item{
+background:#111;
+padding:20px;
+border-radius:22px;
+margin-bottom:15px;
+border:1px solid rgba(0,255,255,.1);
+}
+
+.faq-item h4{
+margin-bottom:10px;
+font-size:20px;
+}
+
+.faq-item p{
+color:#bbb;
+line-height:1.5;
+}
+
+/* FINAL CTA */
+
+.final{
+margin-top:60px;
+padding:35px 25px;
+background:#111;
+border-radius:30px;
+text-align:center;
+border:1px solid rgba(0,255,255,.15);
+}
+
+.final h1{
+font-size:36px;
+font-weight:900;
+line-height:1.3;
+margin-bottom:15px;
+}
+
+.final p{
+color:#bbb;
+line-height:1.6;
+font-size:17px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+footer{
+margin-top:50px;
+text-align:center;
+color:#777;
+font-size:14px;
+padding-bottom:20px;
+}
+
+@media(max-width:480px){
+
+.hero h1{
+font-size:34px;
+}
+
+.title{
+font-size:30px;
+}
+
+.feature h3{
+font-size:24px;
+}
+
+.final h1{
+font-size:30px;
+}
+
+.slider img{
+width:200px;
+height:360px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="tag">
+🚀 Online Earning Community
+</div>
+
+<h1>
+Connect with <span class="gradient">10,000+ People</span>
+</h1>
+
+<p>
+Learn Online Skills & Start Your Journey Towards Financial Freedom
+</p>
+
+<a href="https://wa.me/918950969654?text=Hi%20Sir%20I%20Want%20Details" class="btn">
+📲 Start Your Journey
+</a>
+
+<img src="https://i.postimg.cc/jjSm7mkf/IMG-20260420-035022-511.webp">
+
+</section>
+
+<!-- COACH -->
+
+<section class="section">
+
+<h1 class="title">
+⭐ Your Coach
+</h1>
+
+<div class="card">
+
+<h1>
+Hi, I'm <span class="gradient">Kabir Ahmad</span>
+</h1>
+
+<div class="tags">
+
+<div class="small-tag">✅ Entrepreneur</div>
+
+<div class="small-tag">💻 Freelancer</div>
+
+<div class="small-tag">🎯 Online Skills Coach</div>
+
+</div>
+
+<div class="mission">
+Every Person Deserves Financial Freedom
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h2>3+</h2>
+<p>Years Experience</p>
+</div>
+
+<div class="stat">
+<h2>1000+</h2>
+<p>People Reached</p>
+</div>
+
+<div class="stat">
+<h2>₹1L+</h2>
+<p>Monthly Earning</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="section">
+
+<h1 class="title">
+✨ Success Stories
+</h1>
+
+<div class="slider">
+
+<img src="https://i.postimg.cc/1X9wT3KM/IMG-4616.jpg">
+
+<img src="https://i.postimg.cc/h4pdvgrb/IMG-4617.jpg">
+
+<img src="https://i.postimg.cc/SRvRrS1F/IMG-4614.jpg">
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="section">
+
+<h1 class="title">
+What You Get?
+</h1>
+
+<div class="features">
+
+<div class="feature">
+
+<div class="num">1</div>
+
+<h3>Instant Connection</h3>
+
+<p>
+Direct WhatsApp access to me
+</p>
+
+</div>
+
+<div class="feature">
+
+<div class="num">2</div>
+
+<h3>Complete Access</h3>
+
+<p>
+Proven step-by-step training system
+</p>
+
+</div>
+
+<div class="feature">
+
+<div class="num">3</div>
+
+<h3>Daily Mentorship</h3>
+
+<p>
+24/7 support & community access
+</p>
+
+</div>
+
+<div class="feature">
+
+<div class="num">4</div>
+
+<h3>Start Earning</h3>
+
+<p>
+Begin from Week 1 confidently
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="section">
+
+<h1 class="title">
+Frequently Asked Questions
+</h1>
+
+<div class="faq-item">
+
+<h4>Is this safe & legal?</h4>
+
+<p>
+Yes, this is fully skill based online earning work.
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h4>Need experience?</h4>
+
+<p>
+No, complete beginner guidance available.
+</p>
+
+</div>
+
+<div class="faq-item">
+
+<h4>Can students do this?</h4>
+
+<p>
+Yes, many students are already working with us.
+</p>
+
+</div>
+
+</section>
+
+<!-- FINAL CTA -->
+
+<section class="final">
+
+<h1>
+Ready To <span class="gradient">Transform Your Life?</span>
+</h1>
+
+<p>
+Join thousands on their journey to financial independence.
+</p>
+
+<a href="https://wa.me/918950969654?text=Hi%20Sir%20I%20Want%20Details" class="btn">
+📲 Message on WhatsApp Now
+</a>
+
+</section>
+
+<footer>
+❤️ With Strength & Sincerity, Kabir Ahmad
+</footer>
+
+</div>
+
+</body>
+</html>
